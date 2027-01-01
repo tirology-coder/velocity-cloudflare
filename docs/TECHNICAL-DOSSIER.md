@@ -77,6 +77,22 @@ Official documentation covers:
 Primary references:
 - https://github.com/southwellmedia/velocity
 - https://docs.deployvelocity.com/
+- https://docs.deployvelocity.com/project-structure/
+- https://docs.deployvelocity.com/content-management/
+- https://docs.deployvelocity.com/seo/
+- https://docs.deployvelocity.com/api/
+- https://docs.deployvelocity.com/deployment/
+- https://docs.deployvelocity.com/deployment/cloudflare/
+- https://docs.deployvelocity.com/upgrade-guides/
+- https://docs.deployvelocity.com/reference/changelog/
+- https://docs.deployvelocity.com/premium/templates/
+- https://docs.deployvelocity.com/premium/cms-templates/
+- https://docs.deployvelocity.com/premium/premium-kit/
+- https://docs.deployvelocity.com/cms/content-types/
+- https://docs.deployvelocity.com/cms/page-builder/
+- https://docs.deployvelocity.com/cms/agents/
+- https://docs.deployvelocity.com/cms/limits/
+
 - https://deployvelocity.com/blog/
 - https://deployvelocity.com/ui/
 - https://deployvelocity.com/premium/
