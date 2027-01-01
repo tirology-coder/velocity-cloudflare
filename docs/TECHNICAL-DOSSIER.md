@@ -220,6 +220,27 @@ Cloudflare CMS deployment creates/uses:
 
 CMS software itself is MIT/free. Cloudflare usage, email provider, domain and any hosted database/storage may incur charges according to current provider pricing. Do not promise zero cost or create paid resources without checking current quotas/prices.
 
+### Indicative Cloudflare and email costs checked 2027-01-01
+
+These are provider list prices/allowances, not a quote for a real site's traffic. The free allowances are account-wide and subject to provider terms.
+
+| Service | Free allowance | Paid/overage reference |
+|---|---|---|
+| Workers | $0 plan; 100,000 requests/day across Worker scripts, with runtime limits | Workers Paid starts at $5/month/account; additional usage is metered |
+| D1 | Free plan: 5 million rows read/day, 100,000 rows written/day, 5 GB total storage, 10 databases | Paid plan includes 25 billion rows read/month and 50 million written/month; then $0.001/million rows read, $1/million rows written, $0.75/GB-month above included storage; extra DB $0.10/month |
+| R2 Standard | 10 GB-month storage, 1 million Class A ops, 10 million Class B ops/month; egress free | New subscriptions from 2027-01-01: $0.0185/GB-month; Class A $4.50/million; Class B $0.36/million; egress free |
+| Resend email (optional) | 3,000 emails/month, 100/day | Pro $20/month for 50,000 emails; additional emails $0.90/1,000 |
+
+A small site may fit inside free allowances, but CMS write volume, image uploads, backup/retention, email volume and Workers CPU can change the total. Workers Paid is a minimum $5/month account plan; D1 is billed separately according to its own usage/allowances. R2 Standard pricing changes on 2027-01-01: new subscriptions use $0.0185/GB-month immediately; older subscriptions keep $0.015 until 2027-03-15. Recheck live pricing before activation.
+
+Sources:
+- https://developers.cloudflare.com/workers/platform/pricing/
+- https://developers.cloudflare.com/d1/platform/pricing/
+- https://developers.cloudflare.com/r2/pricing/
+- https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/
+- https://resend.com/pricing/
+
+
 Official CMS docs:
 - https://docs.deployvelocity.com/cms/
 - https://docs.deployvelocity.com/cms/install/
