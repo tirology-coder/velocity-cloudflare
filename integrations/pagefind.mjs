@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url';
+import fs from 'node:fs/promises';
 import path from 'node:path';
 import { completeSocialImages } from './og-images.mjs';
 import { completeBuildReceipt } from './build-receipt.mjs';
@@ -26,9 +27,8 @@ export default function pagefind() {
     name: 'velocity:pagefind',
     hooks: {
       'astro:config:done': ({ config }) => {
-        // Static builds emit to outDir; adapter builds emit prerendered pages
-        // to build.client. Adapters that relocate output (e.g. Vercel) do so
-        // after this integration has written the index.
+        // Most adapters use build.client. The current Cloudflare adapter writes
+        // its Worker asset directory under .cloudflare/output instead.
         clientDir = config.adapter ? config.build.client : config.outDir;
         site = config.site;
       },
@@ -36,7 +36,15 @@ export default function pagefind() {
         startedAt = performance.now();
       },
       'astro:build:done': async ({ logger }) => {
-        const output = fileURLToPath(clientDir);
+        let output = fileURLToPath(clientDir);
+        try {
+          await fs.access(output);
+        } catch {
+          const cloudflareOutput = path.resolve('.cloudflare/output/v1/workers/default/assets');
+          await fs.access(cloudflareOutput);
+          output = cloudflareOutput;
+        }
+
         const receipts = await completeBuildReceipt(output, { startedAt });
         if (receipts) logger.info(`Filled the build receipt on ${receipts} page(s)`);
         const social = await completeSocialImages(output, { site });
@@ -47,7 +55,7 @@ export default function pagefind() {
         if (!index) throw new Error(`Pagefind failed to start: ${errors.join(', ')}`);
 
         const { page_count, errors: addErrors } = await index.addDirectory({ path: output });
-        if (addErrors.length) logger.warn(addErrors.join('\n'));
+        if (addErrors.length) logger.warn(addErrors.join('\\n'));
 
         await index.writeFiles({ outputPath: path.join(output, 'pagefind') });
         await close();
