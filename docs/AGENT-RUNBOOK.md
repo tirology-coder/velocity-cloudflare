@@ -8,9 +8,9 @@ This is the **Velocity 2.12.1** Cloudflare demo in `tirology-coder/velocity-clou
 
 ## Mandatory preflight
 
-1. Read root `AGENTS.md` and `.agents/velocity.md`.
-2. Read this runbook and matching `.agents/skills/*/SKILL.md`.
-3. Read `velocity-manifest.json` before changing a shared/core file.
+1. Read root `AGENTS.md` and this runbook.
+2. Read `velocity-manifest.json` before changing a shared/core file.
+3. When changing scaffolded-project instructions or variants, read `variants/agents/.agents/velocity.md` and the matching `variants/agents/.agents/skills/*/SKILL.md`. These files are templates copied into generated projects; they are not installed at the root of this maintainer repository.
 4. Determine whether target file is project-owned/protected or Velocity-owned/safe.
 5. Inspect current diff and tests before editing.
 6. Work only on `work/velocity-demo` unless explicitly authorized otherwise.
