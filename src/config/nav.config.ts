@@ -48,7 +48,6 @@ export const navItems: NavItem[] = [
   { label: 'nav.components', route: 'components', order: 1 },
   { label: 'nav.blog', route: 'blog', order: 2 },
   { label: 'nav.about', route: 'about', order: 3 },
-  { label: 'nav.contact', route: 'contact', order: 4 },
   { label: 'nav.search', route: 'search', order: 5 },
 ];
 
