@@ -290,7 +290,7 @@ This is a meaningful control model, but it does not remove the need for an indep
 
 ### Cloudflare support — important risk
 
-The CMS documentation explicitly marks Cloudflare Workers deployment **experimental**. It has run on a Worker with D1, R2 and Images bindings, but email, passkeys and outbound plugins have not been tested there. The CMS has not had an external security review. Versions are 0.x and its plugin API/content schema may change. It supports SQLite, libSQL and D1, not Postgres/MySQL. The editor interface is English-only. No WordPress importer exists. Forms do not support file uploads. Some CRM/plugin functions are incomplete.
+The CMS documentation explicitly marks Cloudflare Workers deployment **experimental**. It has run on a Worker with D1, R2 and Images bindings, but email, passkeys and outbound plugins have not been tested there. The CMS has not had an external security review. Versions are 0.x and its plugin API/content schema may change. The maintainer's SECURITY.md also records a webhook SSRF edge case: host lookup is checked before the request but DNS can change between those operations; outbound network restrictions are advised where the CMS runs beside trusted internal services. Sign-in-link and form-post rate limits are in-memory and per running server instance, not a shared global limit. It supports SQLite, libSQL and D1, not Postgres/MySQL. The editor interface is English-only. No WordPress importer exists. Forms do not support file uploads. Some CRM/plugin functions are incomplete.
 
 Further operational limits documented by the developer:
 - No side-by-side comparison of content versions; history can restore an earlier version as a new save.
