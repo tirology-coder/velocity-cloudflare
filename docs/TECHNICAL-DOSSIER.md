@@ -215,6 +215,23 @@ https://github.com/Velocity-Astro/velocity-cms is open source under MIT and curr
 
 It is not a turnkey SaaS subscription in self-hosted mode. You host and operate the site, database, storage and email.
 
+### CMS agent access model
+
+The CMS agent guide describes two separate agent jobs:
+- Code changes (content types, sections, forms, plugins) follow generated rules/skills and are checked with §npx velocity-cms check§.
+- Content changes (entries/pages) use the site's MCP server at §/api/cms/mcp§ or a scoped access token.
+
+Security controls documented by the maintainer:
+- Only an owner connects a custom MCP app through OAuth 2.1.
+- The connected app can act as editor or author; it is never an owner.
+- Publishing is off by default, so an agent's work remains draft until a person publishes.
+- Access to contacts, deals and form submissions is a separate permission and off by default.
+- Tokens can be editor/author, draft-only unless granted publish, optionally personal-data scoped, and expire after 1–365 days. The stored token is hashed; tokens can be revoked.
+- The CMS installs nine agent skills and a site check command. Skills explain tasks but do not grant permissions; server-side tools enforce access.
+
+This is a meaningful control model, but it does not remove the need for an independent security review or backups. For any future test, use a draft-only agent identity and keep personal-data permissions disabled unless the task specifically requires them.
+
+
 ### Cloudflare support — important risk
 
 The CMS documentation explicitly marks Cloudflare Workers deployment **experimental**. It has run on a Worker with D1, R2 and Images bindings, but email, passkeys and outbound plugins have not been tested there. The CMS has not had an external security review. Versions are 0.x and its plugin API/content schema may change. It supports SQLite, libSQL and D1, not Postgres/MySQL. The editor interface is English-only. No WordPress importer exists. Forms do not support file uploads. Some CRM/plugin functions are incomplete.
