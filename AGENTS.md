@@ -61,3 +61,13 @@ When Astro 7 detects an agent it switches `astro dev` to JSON logs and, on suppo
 - **Fonts:** register families in `fonts` (astro.config.mjs). `BaseLayout` renders every registered family and preloads the first. Don't `@import` font CSS.
 - **Accessibility is tested.** Every page in `tests/e2e/pages.spec.ts` must pass axe WCAG 2 A/AA with no serious or critical violations. Add new routes to that list.
 - **Secrets** go through `astro:env` (`env.schema` in astro.config.mjs), never `import.meta.env` directly.
+
+
+## Project research and operating documentation
+
+Before CMS, licensing, pricing, upgrade or deployment decisions, read:
+- `docs/TECHNICAL-DOSSIER.md` — verified architecture, upstream status, CMS maturity, prices and licenses.
+- `docs/AGENT-RUNBOOK.md` — file ownership, editing workflow, validation and safety procedures.
+- `docs/README.md` — documentation index.
+
+This checkout is the free Velocity 2.12.1 starter, not Velocity CMS or Premium. The dossier is dated 2027-01-01. Verify linked primary sources before any purchase or production change.
