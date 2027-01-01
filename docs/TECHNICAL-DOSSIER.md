@@ -215,6 +215,23 @@ https://github.com/Velocity-Astro/velocity-cms is open source under MIT and curr
 
 It is not a turnkey SaaS subscription in self-hosted mode. You host and operate the site, database, storage and email.
 
+### What changes when CMS is installed
+
+This is not a drop-in admin panel for the current static file site. The CMS needs an Astro server adapter and server-side database access. CMS-backed routes must run on demand (the docs show §export const prerender = false§), read entries through CMS helpers and render from CMS-defined content types/blocks. Publishing updates the live cached page without a full static rebuild; a fully static build is a separate mode with different freshness behavior.
+
+Therefore conversion requires:
+1. install CMS packages and adapter;
+2. create D1/SQLite/libSQL and media storage;
+3. define CMS content types and block models;
+4. create Astro components for each editable block;
+5. connect page routes and content helpers;
+6. migrate/import existing Markdown content;
+7. configure auth, email, secrets, cache invalidation, backups and monitoring;
+8. test draft → preview → publish → rollback and permissions.
+
+This is a material architecture change. It is not justified just to make a few articles easier to edit.
+
+
 ### CMS agent access model
 
 The CMS agent guide describes two separate agent jobs:
