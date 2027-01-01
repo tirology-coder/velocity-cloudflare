@@ -1,5 +1,19 @@
 # Velocity agent runbook
 
+
+## Preservation-first rule — mandatory for all AI agents
+
+- Treat this repository as a complete, developer-authored template. Preserve its existing architecture, features, integrations, components, dependencies, configuration and supported capabilities by default.
+- Never perform unsolicited cleanup, simplification, deletion, dependency removal, feature disabling, replacement, migration or architectural rewriting.
+- A feature being unused or not currently configured does **not** mean it is unnecessary. Do not remove it or disable it on that basis.
+- Before changing anything, inspect the existing implementation and the official project documentation/skills to identify the intended configuration or extension point. Prefer the template's built-in mechanisms over custom replacements.
+- Make only the smallest change explicitly required by the user's task. Keep changes isolated, reversible and on the authorized working branch.
+- Do not change unrelated files or "fix" unrelated issues during a requested content/design/SEO change.
+- Never alter production deployment, branches, repository settings, secrets, DNS, billing or external resources without separate explicit approval.
+- If the requested outcome appears to require disabling, removing, replacing or substantially restructuring an existing capability, stop and explain the impact; obtain explicit approval before proceeding.
+- Report exactly what changed and what was left untouched. Do not claim a check, build, test or deployment succeeded unless its result was actually verified.
+
+
 Read this before editing. For architecture, CMS maturity, paid product terms, licensing and costs, read [TECHNICAL-DOSSIER.md](./TECHNICAL-DOSSIER.md).
 
 ## Project identity
