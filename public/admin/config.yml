@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: tirology-coder/velocity-cloudflare
+  branch: cms-test/velocity-cloudflare
+  auth_methods:
+    - token
+
+media_folder: src/content/blog/en/images
+public_folder: ./images
+
+collections:
+  - name: blog
+    label: Blog posts (English)
+    label_singular: Blog post
+    folder: src/content/blog/en
+    create: true
+    extension: mdx
+    format: frontmatter
+    slug: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: text }
+      - { label: Publication date, name: publishedAt, widget: datetime, type: date }
+      - { label: Updated date, name: updatedAt, widget: datetime, type: date, required: false }
+      - { label: Author, name: author, widget: string, default: Team }
+      - { label: Cover image, name: image, widget: image, required: false }
+      - { label: Image alt text, name: imageAlt, widget: string, required: false }
+      - label: Tags
+        name: tags
+        widget: list
+        required: false
+        field: { label: Tag, name: tag, widget: string }
+      - { label: Draft, name: draft, widget: boolean, default: false }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+      - { label: Locale, name: locale, widget: hidden, default: en }
+      - { label: Body, name: body, widget: markdown }
