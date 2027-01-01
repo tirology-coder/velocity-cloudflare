@@ -66,7 +66,7 @@ export interface SiteConfig {
 const siteConfig: SiteConfig = {
   name: 'Velocity',
   description: 'A modern website built with Astro and Tailwind CSS',
-  url: SITE_URL || 'https://example.com',
+  url: SITE_URL || 'https://velocity-cloudflare.tirology.workers.dev',
   // The demo opens in dark mode; visitors can still switch with the toggle
   defaultTheme: 'dark',
   author: 'Velocity',
