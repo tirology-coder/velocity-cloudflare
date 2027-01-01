@@ -126,7 +126,7 @@ velocity-manifest.json    version, protected/safe files and migrations
 component-registry.json   component metadata and dependencies
 ```
 
-### Critical file ownership model
+### Agent files and skills in the source repository\n\nThe root `AGENTS.md` is for maintainers of the Velocity starter repository. Generated projects receive a separate instruction set from `variants/agents/`:\n\n| Generated skill | Intended task |\n|---|---|\n| `velocity-start-site` | Replace demo/starter content with a complete site from a brief |\n| `velocity-add-page` | Add a page, route wrappers, navigation and translations |\n| `velocity-add-content` | Add blog posts or a new content collection |\n| `velocity-add-component` | Restore, add or customize a UI component |\n| `velocity-add-locale` | Add a language, translations, slugs and hreflang |\n| `velocity-connect-forms` | Connect contact/newsletter delivery to a real provider |\n| `velocity-rebrand` | Change brand color, theme, fonts, logo and site identity |\n\nThe same generated skills are mirrored into `variants/agents/.claude/skills/`. The `variants/README.md` defines how the CLI applies demo/i18n/minimal overlays, prunes optional components and keeps the scaffold manifest consistent. Do not edit the generated copies independently: update the source variant and its mirrored counterpart, then run scaffold checks. The current source repository has no root `.agents/` folder; the generated agent rules live under `variants/agents/`.\n\n### Critical file ownership model
 
 `velocity-manifest.json` defines files that the CLI upgrade may overwrite (`files.safe`) and project-owned protected files (`files.protected`).
 - Project-owned pages, views, content, config, translations, hooks, theme, actions and tests should remain in protected paths.
@@ -218,8 +218,8 @@ It is not a turnkey SaaS subscription in self-hosted mode. You host and operate 
 ### CMS agent access model
 
 The CMS agent guide describes two separate agent jobs:
-- Code changes (content types, sections, forms, plugins) follow generated rules/skills and are checked with §npx velocity-cms check§.
-- Content changes (entries/pages) use the site's MCP server at §/api/cms/mcp§ or a scoped access token.
+- Code changes (content types, sections, forms, plugins) follow generated rules/skills and are checked with `npx velocity-cms check`.
+- Content changes (entries/pages) use the site's MCP server at `/api/cms/mcp` or a scoped access token.
 
 Security controls documented by the maintainer:
 - Only an owner connects a custom MCP app through OAuth 2.1.
