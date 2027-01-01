@@ -34,11 +34,6 @@ jobs:
       - name: Install dependencies and refresh lockfile
         run: pnpm install --no-frozen-lockfile
 
-      - name: Build for Cloudflare Workers
-        run: pnpm build
-        env:
-          DEPLOY_TARGET: cloudflare
-
       - name: Commit refreshed lockfile
         run: |
           if ! git diff --quiet -- pnpm-lock.yaml; then
@@ -48,3 +43,8 @@ jobs:
             git commit -m "chore: refresh pnpm lockfile [skip ci]"
             git push
           fi
+
+      - name: Build for Cloudflare Workers
+        run: pnpm build
+        env:
+          DEPLOY_TARGET: cloudflare
