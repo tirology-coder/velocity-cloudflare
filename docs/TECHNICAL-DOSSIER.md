@@ -277,6 +277,12 @@ The Premium page currently lists 11 templates: Construction, Auto Detail, Restau
 - License allows unlimited commercial client sites and transfer of the finished site/source to the client.
 - It does **not** allow republishing/reselling the template itself as a theme/starter/boilerplate, creating a site builder/marketplace, or making the purchased template source public. Access is for buyer/company and employees; do not share outside the company.
 - Sales are stated as final/non-refundable because source access is immediate, except where law requires otherwise.
+- Lifetime access covers current templates and those added later for as long as Velocity Premium is offered; if the Premium product is discontinued, rights to templates already downloaded continue under the license.
+- Templates ship without photographs. Names, people, reviews, credentials, prices, addresses and phone numbers in sample content are fictional and must be replaced before launch.
+- The license disclaims warranties and limits liability to the amount paid for Premium.
+- The license selects Texas law and courts in Dallas County, subject to mandatory local law.
+- The client receives rights to operate and modify the finished site, not to reuse the template for another project.
+
 - Template demo photos are not included where the developer cannot license them for resale; use client-owned/licensed images.
 - Premium templates are website designs, not legal/compliance guarantees for regulated sectors.
 
