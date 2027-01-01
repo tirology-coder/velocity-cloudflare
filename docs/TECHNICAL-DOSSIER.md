@@ -236,6 +236,17 @@ This is a meaningful control model, but it does not remove the need for an indep
 
 The CMS documentation explicitly marks Cloudflare Workers deployment **experimental**. It has run on a Worker with D1, R2 and Images bindings, but email, passkeys and outbound plugins have not been tested there. The CMS has not had an external security review. Versions are 0.x and its plugin API/content schema may change. It supports SQLite, libSQL and D1, not Postgres/MySQL. The editor interface is English-only. No WordPress importer exists. Forms do not support file uploads. Some CRM/plugin functions are incomplete.
 
+Further operational limits documented by the developer:
+- No side-by-side comparison of content versions; history can restore an earlier version as a new save.
+- Scheduled publishing is on half-hour increments; scheduled unpublishing is not supported.
+- Forms cannot accept file uploads and do not send a confirmation email to the visitor.
+- One CRM pipeline per site; no reminder emails and no email sent from a contact record.
+- Mailchimp, Slack and HubSpot plugins have passed their tests but have not been tested against the real services.
+- No WordPress/other CMS importer; contacts import by CSV and entries by JSON/Markdown.
+- No public plugin marketplace.
+- With multiple application servers, the in-memory cache may clear only on the server that performed the publish; use a shared cache for multi-server hosting.
+
+
 **Recommendation:** do not install Velocity CMS on a production Cloudflare site yet without a separate disposable test deployment, backup/restore test, authentication test, media upload test and end-to-end publish test. Keep this static demo independent until explicitly approved.
 
 ### CMS operational requirements and potential costs
