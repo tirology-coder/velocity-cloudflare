@@ -202,6 +202,11 @@ Rules:
 
 This checkout has **no CMS installed**. The README explicitly says Velocity does not include a CMS; Velocity CMS is an optional separate project. No Velocity CMS package, integration or `/admin` route is installed. Content files remain the source of truth.
 
+### Existing form-action stubs in this checkout
+
+§src/actions/index.ts§ still contains the upstream §@velocity-stub§ branches for contact and newsletter. With no §CONTACT_FORM_ENDPOINT§ / §NEWSLETTER_ENDPOINT§ and no provider wired in code, submissions are discarded while the action returns success. The developer documents this as intentional starter behavior; §pnpm check:agent§ is meant to flag it. The demo Contact route is disabled, but do not mount §NewsletterForm§ or re-enable a contact form until a real endpoint/provider is configured and an end-to-end message is received.
+
+
 ### Velocity CMS
 
 https://github.com/Velocity-Astro/velocity-cms is open source under MIT and currently beta (0.x). It provides:
