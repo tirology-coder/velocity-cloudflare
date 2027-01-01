@@ -231,6 +231,17 @@ Therefore conversion requires:
 
 This is a material architecture change. It is not justified just to make a few articles easier to edit.
 
+### Data ownership and backup obligations
+
+The CMS documentation identifies the database and uploaded media as site-owned data, not Git-tracked source:
+- Local/disk deployment: §cms/data.db§ and §cms/media/§ must be backed up together.
+- Cloudflare: D1 holds content and R2 holds media; backups/exports must cover both.
+- §.env§ / §.env.cloudflare§ contain secrets and must never be committed. Keep a secure off-repository copy of deployment secrets.
+- The email provider must be configured before sign-in links and form notices can reach users. Until then, the documentation says these may only be written to server logs.
+
+A working backup/restore test is a go-live requirement, not an optional maintenance task.
+
+
 
 ### CMS agent access model
 
