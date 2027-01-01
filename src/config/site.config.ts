@@ -5,7 +5,7 @@ export interface SiteConfig {
   description: string;
   url: string;
   author: string;
-  email: string;
+  email?: string;
   phone?: string;
   address?: {
     street: string;
@@ -30,7 +30,7 @@ export interface SiteConfig {
    */
   /**
    * Theme for visitors who haven't chosen one with the toggle: 'system' follows
-   * their operating system (the default), 'light' or 'dark' fixes it.
+   * their operating system, 'light' or 'dark' fixes it.
    */
   defaultTheme?: 'system' | 'light' | 'dark';
   /**
@@ -70,23 +70,8 @@ const siteConfig: SiteConfig = {
   // The demo opens in dark mode; visitors can still switch with the toggle
   defaultTheme: 'dark',
   author: 'Velocity',
-  // Demo contact info - replace with your actual business details
-  email: 'hello@example.com',
-  phone: '+1 (555) 123-4567',
-  address: {
-    street: '123 Main St',
-    city: 'Dallas',
-    state: 'TX',
-    zip: '75001',
-    country: 'US',
-  },
-  // Your profiles (GitHub, LinkedIn, …): used for schema.org sameAs and the contact page
+  // Contact details are intentionally unset in this public demo.
   socialLinks: [],
-  // Twitter metadata - update with your actual handles or remove
-  // twitter: {
-  //   site: '@yourhandle',
-  //   creator: '@yourhandle',
-  // },
   verification: {
     google: GOOGLE_SITE_VERIFICATION,
     bing: BING_SITE_VERIFICATION,
