@@ -1,17 +1,16 @@
 import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = ({ site }) => {
-  const siteUrl = site?.toString() || 'https://example.com';
+  const sitemapUrl = site ? new URL('sitemap-index.xml', site).toString() : undefined;
 
-  const robotsTxt = `
-User-agent: *
-Allow: /
-
-# Block Astro Actions endpoints
-Disallow: /_actions/
-
-Sitemap: ${siteUrl}sitemap-index.xml
-`.trim();
+  const robotsTxt = [
+    'User-agent: *',
+    'Allow: /',
+    '',
+    '# Block Astro Actions endpoints',
+    'Disallow: /_actions/',
+    ...(sitemapUrl ? ['', `Sitemap: ${sitemapUrl}`] : []),
+  ].join('\n');
 
   return new Response(robotsTxt, {
     headers: {
