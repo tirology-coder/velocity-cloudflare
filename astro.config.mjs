@@ -49,11 +49,13 @@ function fontsourceVariable({ name, pkg, cssVariable, weight, fallbacks }) {
   };
 }
 
-// Search results are noindex, so keep them out of the sitemap in every language
-const searchPages = new Set(
-  locales.map((locale) => {
-    const slug = routes.search?.slugs?.[locale] ?? routes.search?.path ?? 'search';
-    return locale === defaultLocale ? `/${slug}/` : `/${locale}/${slug}/`;
+// Search and contact routes are noindex, so keep them out of the sitemap.
+const excludedSitemapPages = new Set(
+  locales.flatMap((locale) => {
+    const searchSlug = routes.search?.slugs?.[locale] ?? routes.search?.path ?? 'search';
+    const contactSlug = routes.contact?.slugs?.[locale] ?? routes.contact?.path ?? 'contact';
+    const prefix = locale === defaultLocale ? '' : `/${locale}`;
+    return [`${prefix}/${searchSlug}/`, `${prefix}/${contactSlug}/`];
   }),
 );
 
@@ -127,7 +129,7 @@ export default defineConfig({
     react(),
     mdx(),
     sitemap({
-      filter: (page) => !searchPages.has(new URL(page).pathname),
+      filter: (page) => !excludedSitemapPages.has(new URL(page).pathname),
       ...(locales.length > 1
         ? { i18n: { defaultLocale, locales: Object.fromEntries(locales.map((l) => [l, l])) } }
         : {}),
