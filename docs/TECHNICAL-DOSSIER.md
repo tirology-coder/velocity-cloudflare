@@ -48,6 +48,21 @@ The local `component-registry.json` contains 87 component entries. Current offic
 
 The upstream repository was updated actively in December 2026. The latest inspected commits include version 2.12.1 dated 2026-12-16 and component improvements for phone-sized layouts. This checkout is close to that upstream snapshot, but its Cloudflare-specific deployment configuration and demo-specific edits must be maintained separately.
 
+### What the current upstream line has been adding
+
+The official changelog through v2.11.0 (2026-12-12) documents the progression:
+- v2.0 moved to Astro 7, Astro Actions, adapters, strict CSP, Fonts API and i18n core.
+- v2.1–2.5 added agent instructions/skills, file-ownership-aware upgrades, the site setup skill and automated agent checks.
+- v2.7 added native browser dialogs/popovers, accessible form validation, mobile navigation improvements and opt-in prerendering.
+- v2.8 added site hooks so project-specific changes can avoid editing upgrade-owned core files.
+- v2.9 moved to Astro 7.5 and refined multi-host builds.
+- v2.10 launched Velocity UI as an independent installable component library.
+- v2.11 reached 87 components (56 UI, 12 patterns, 15 sections, plus layout/hero/breadcrumbs) and improved touch support.
+- v2.12.1 commits in the upstream repository add further phone-size component refinements and long-tooltip wrapping.
+
+This is an actively evolving framework, not a frozen HTML theme. The manifest/upgrade system and test suite are important parts of the product, not optional extras.
+
+
 Official documentation covers:
 - Starter kit, project structure, scripts and agent support.
 - Component library and design tokens.
