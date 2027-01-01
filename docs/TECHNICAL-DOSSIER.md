@@ -212,6 +212,13 @@ Rules:
 - Validate generated OG images, canonical tags, sitemap, robots, hreflang and JSON-LD after route/config changes.
 - SEO toolkit features do not guarantee rankings or Search Console correctness.
 
+### Security policy and response headers
+
+The current §astro.config.mjs§ enables Astro's native CSP with §checkOrigin: true§, a restrictive script policy, scoped inline style attributes and §object-src 'none'§ / §base-uri 'self'§ / §form-action 'self'§. CSP is emitted as a per-page meta policy, with layout script hashes calculated by §integrations/layout-csp.mjs§.
+
+However, the official Cloudflare deployment guide says Cloudflare needs additional security response headers through a §public/_headers§ file or a Cloudflare Transform Rule. No §public/_headers§ file or Transform Rule is present/verified in this repository. Do not assume headers such as HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy or nosniff are configured merely because CSP exists. Treat Cloudflare response-header configuration as an open production-hardening item; confirm the actual deployed responses before launch.
+
+
 ## CMS: separate product, maturity and hosting
 
 ### Current installation state
