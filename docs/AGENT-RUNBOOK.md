@@ -14,7 +14,7 @@
 - Report exactly what changed and what was left untouched. Do not claim a check, build, test or deployment succeeded unless its result was actually verified.
 
 
-Read this before editing. For architecture, CMS maturity, paid product terms, licensing and costs, read [TECHNICAL-DOSSIER.md](./TECHNICAL-DOSSIER.md).
+Read [PROJECT-MAP.md](./PROJECT-MAP.md) for the practical control map before editing. Read this before editing. For architecture, CMS maturity, paid product terms, licensing and costs, read [TECHNICAL-DOSSIER.md](./TECHNICAL-DOSSIER.md).
 
 ## Project identity
 
